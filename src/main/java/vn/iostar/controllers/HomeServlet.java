@@ -26,16 +26,15 @@ public class HomeServlet extends HttpServlet{
 
 	    String uri = req.getRequestURI();
 
-	    List<Category> list = uri.endsWith("/manager/home")
-	    	    ? categoryService.findByUserId(uid)   // ✅ lấy tất cả category của user
-	    	    : categoryService.findAll();          // ✅ admin & user thường
-
+	    List<Category> list =
+	        uri.endsWith("/manager/home") ? categoryService.findAll()  // ✅ manager thấy tất cả
+	                                      : categoryService.findAll(); // admin & user (tuỳ bạn)
 
 	    req.setAttribute("list", list);
 
-	    String view = uri.endsWith("/admin/home") ? "/WEB-INF/views/admin/home.jsp"
-	               : uri.endsWith("/manager/home") ? "/WEB-INF/views/manager/home.jsp"
-	               : "/WEB-INF/views/user/home.jsp";
+	    String view = uri.endsWith("/admin/home")    ? "/WEB-INF/views/admin/home.jsp"
+	               : uri.endsWith("/manager/home")   ? "/WEB-INF/views/manager/home.jsp"
+	                                                 : "/WEB-INF/views/user/home.jsp";
 	    req.getRequestDispatcher(view).forward(req, resp);
 	  }
 }
